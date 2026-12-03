@@ -25,7 +25,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Set;
@@ -33,7 +33,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class ColorTest implements PublicClassTesting<Color>,
-    JsonNodeMarshallerTesting<Color>,
+    JsonNodeMarshallerTesting2<Color>,
     ParseStringTesting<Color>,
     TreePrintableTesting,
     ConstantsTesting<Color> {
