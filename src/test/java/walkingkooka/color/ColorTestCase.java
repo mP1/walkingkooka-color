@@ -23,7 +23,7 @@ import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
@@ -31,7 +31,7 @@ public abstract class ColorTestCase<C extends Color> implements ClassTesting2<C>
     HashCodeEqualsDefinedTesting2<C>,
     HasColorTesting,
     HasWebColorNameTesting,
-    JsonNodeMarshallerTesting<C>,
+    JsonNodeMarshallerTesting2<C>,
     HasTextTesting,
     ToStringTesting,
     HasValueTesting {

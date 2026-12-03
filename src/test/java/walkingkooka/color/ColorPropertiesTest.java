@@ -27,7 +27,7 @@ import walkingkooka.props.PropertiesName;
 import walkingkooka.props.PropertiesPath;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -37,7 +37,7 @@ import static walkingkooka.color.Color.BLACK;
 public final class ColorPropertiesTest implements PropertiesLikeTesting2<ColorProperties, Color>,
     HashCodeEqualsDefinedTesting2<ColorProperties>,
     HasContentTypeTesting,
-    JsonNodeMarshallerTesting<ColorProperties>,
+    JsonNodeMarshallerTesting2<ColorProperties>,
     ParseStringTesting<ColorProperties>,
     ToStringTesting {
 
