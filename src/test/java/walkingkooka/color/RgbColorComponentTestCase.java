@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.function.Predicate;
@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> extends ColorComponentTestCase<C>
     implements ParseStringTesting<C>,
-    JsonNodeMarshallerTesting2<C> {
+    JsonNodeMarshallerUnmarshallerTesting<C> {
 
     RgbColorComponentTestCase() {
         super();
