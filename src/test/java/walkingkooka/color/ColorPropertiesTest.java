@@ -27,6 +27,7 @@ import walkingkooka.props.PropertiesName;
 import walkingkooka.props.PropertiesPath;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -37,7 +38,7 @@ import static walkingkooka.color.Color.BLACK;
 public final class ColorPropertiesTest implements PropertiesLikeTesting2<ColorProperties, Color>,
     HashCodeEqualsDefinedTesting2<ColorProperties>,
     HasContentTypeTesting,
-    JsonNodeMarshallerUnmarshallerTesting<ColorProperties>,
+    JsonNodeMarshallerUnmarshallerTesting<ColorProperties, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<ColorProperties>,
     ToStringTesting {
 
@@ -192,6 +193,11 @@ public final class ColorPropertiesTest implements PropertiesLikeTesting2<ColorPr
     @Override
     public ColorProperties createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // parse............................................................................................................
