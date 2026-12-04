@@ -22,7 +22,6 @@ import walkingkooka.Cast;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -30,8 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 abstract public class RgbColorTestCase<C extends RgbColor> extends ColorTestCase2<C>
-    implements JsonNodeMarshallerUnmarshallerTesting<C>,
-    TypeNameTesting<C> {
+    implements TypeNameTesting<C> {
 
     RgbColorTestCase() {
         super();

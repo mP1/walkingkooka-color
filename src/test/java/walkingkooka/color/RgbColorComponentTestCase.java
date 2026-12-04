@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -33,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> extends ColorComponentTestCase<C>
     implements ParseStringTesting<C>,
-    JsonNodeMarshallerUnmarshallerTesting<C> {
+    JsonNodeMarshallerUnmarshallerTesting<C, JsonNodeMarshallUnmarshallContext> {
 
     RgbColorComponentTestCase() {
         super();
@@ -389,6 +390,11 @@ abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> ext
     @Override
     public C createJsonNodeMarshallingValue() {
         return this.createColorComponent();
+    }
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     @Override
