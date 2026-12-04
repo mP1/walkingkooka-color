@@ -131,7 +131,7 @@ public abstract class ColorTestCase<C extends Color> implements ClassTesting2<C>
     // HasColor.........................................................................................................
 
     @Test
-    public void testColor() {
+    public final void testColor() {
         final Color color = this.createColor();
 
         this.colorAndCheck(
