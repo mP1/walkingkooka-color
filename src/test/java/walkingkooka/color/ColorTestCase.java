@@ -124,6 +124,11 @@ public abstract class ColorTestCase<C extends Color> implements ClassTesting2<C>
     }
 
     @Override
+    public final Class<C> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

@@ -393,6 +393,11 @@ abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> ext
     }
 
     @Override
+    public final Class<C> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
