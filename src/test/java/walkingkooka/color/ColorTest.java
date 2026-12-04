@@ -627,6 +627,11 @@ public final class ColorTest implements PublicClassTesting<Color>,
     }
 
     @Override
+    public Class<Color> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

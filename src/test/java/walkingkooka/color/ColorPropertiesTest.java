@@ -196,7 +196,12 @@ public final class ColorPropertiesTest implements PropertiesLikeTesting2<ColorPr
     }
 
     @Override
-    public final JsonNodeMarshallUnmarshallContext createContext() {
+    public Class<ColorProperties> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
