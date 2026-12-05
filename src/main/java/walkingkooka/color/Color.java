@@ -600,7 +600,11 @@ public abstract class Color implements HasColor,
     }
 
     final JsonNode marshall(final JsonNodeMarshallContext context) {
-        return JsonNode.string(this.toString());
+        Objects.requireNonNull(context, "context");
+
+        return JsonNode.string(
+            this.toString()
+        );
     }
 
     static {

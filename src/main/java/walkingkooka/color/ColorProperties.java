@@ -182,7 +182,10 @@ public final class ColorProperties implements PropertiesLike<Color>,
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    // @VisibleForTesting
+    JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshall(this.properties);
     }
 
