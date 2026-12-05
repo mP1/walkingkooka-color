@@ -23,8 +23,12 @@ import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
@@ -32,6 +36,8 @@ public abstract class ColorTestCase<C extends Color> implements ClassTesting2<C>
     HashCodeEqualsDefinedTesting2<C>,
     HasColorTesting,
     HasWebColorNameTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<C, JsonNodeMarshallContext>, C, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<C>,
     JsonNodeMarshallerUnmarshallerTesting<C, JsonNodeMarshallUnmarshallContext>,
     HasTextTesting,
     ToStringTesting,
@@ -116,7 +122,12 @@ public abstract class ColorTestCase<C extends Color> implements ClassTesting2<C>
         return this.createColor();
     }
 
-    // HasJsonNodeTesting..............................................................................................
+    // Json.............................................................................................................
+
+    @Override
+    public JsonNodeMarshaller<C, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final C color, final JsonNodeMarshallContext context) -> context.marshall(color);
+    }
 
     @Override
     public final C createJsonNodeMarshallingValue() {

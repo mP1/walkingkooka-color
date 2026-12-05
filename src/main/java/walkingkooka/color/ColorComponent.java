@@ -80,9 +80,13 @@ abstract public class ColorComponent implements HasText {
                     throw new JsonNodeUnmarshallException(cause.getMessage(), jsonNode, cause);
                 }
             },
-            (final C colorComponent, final JsonNodeMarshallContext context) -> JsonNode.string(
-                colorComponent.toString() // hex number 00, 01, ff
-            ), // marshaller
+            (final C colorComponent, final JsonNodeMarshallContext context) -> {
+                Objects.requireNonNull(context, "context");
+
+                return JsonNode.string(
+                    colorComponent.toString() // hex number 00, 01, ff
+                );
+            }, // marshaller
             type
         );
     }

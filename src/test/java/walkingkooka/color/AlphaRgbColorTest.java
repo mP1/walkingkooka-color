@@ -260,11 +260,11 @@ public final class AlphaRgbColorTest extends RgbColorTestCase<AlphaRgbColor> {
         );
     }
 
-
     @Test
     public void testJsonNodeMarshall() {
         this.marshallAndCheck(
-            RgbColor.fromArgb0(0x04010203),
+            (AlphaRgbColor)
+                RgbColor.fromArgb0(0x04010203),
             JsonNode.string("#01020304")
         );
     }
@@ -272,7 +272,8 @@ public final class AlphaRgbColorTest extends RgbColorTestCase<AlphaRgbColor> {
     @Test
     public void testJsonNodeMarshallFEDCBA98() {
         this.marshallAndCheck(
-            RgbColor.fromArgb0(0x98FEDCBA),
+            (AlphaRgbColor)
+                RgbColor.fromArgb0(0x98FEDCBA),
             JsonNode.string("#fedcba98")
         );
     }
