@@ -25,8 +25,7 @@ import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
@@ -36,7 +35,7 @@ public abstract class ColorTestCase<C extends Color> implements ClassTesting2<C>
     HashCodeEqualsDefinedTesting2<C>,
     HasColorTesting,
     HasWebColorNameTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<C, JsonNodeMarshallContext>, C, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<C, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<C>,
     JsonNodeMarshallerUnmarshallerTesting<C, JsonNodeMarshallUnmarshallContext>,
     HasTextTesting,
@@ -125,8 +124,8 @@ public abstract class ColorTestCase<C extends Color> implements ClassTesting2<C>
     // Json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<C, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final C color, final JsonNodeMarshallContext context) -> context.marshall(color);
+    public C createJsonMarshallable() {
+        return this.createColor();
     }
 
     @Override
