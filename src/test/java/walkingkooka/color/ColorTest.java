@@ -563,12 +563,12 @@ public final class ColorTest implements PublicClassTesting<Color>,
     // unmarshall.......................................................................................................
 
     @Test
-    public void testJsonNodeUnmarshallInvalidStringFails() {
+    public void testUnmarshallInvalidStringFails() {
         this.unmarshallFails("\"abc\"");
     }
 
     @Test
-    public void testJsonNodeUnmarshallIndexedColorFails() {
+    public void testUnmarshallIndexedColorFails() {
         final IndexedColor indexedColor = Color.indexed(123);
 
         // ColorTest.unmarshallAndCheck uses Color.class which expects a JsonString not a JsonNumber
@@ -578,7 +578,7 @@ public final class ColorTest implements PublicClassTesting<Color>,
     }
 
     @Test
-    public void testJsonNodeUnmarshallNamedColor() {
+    public void testUnmarshallNamedColor() {
         final NamedColor namedColor = Color.named("HelloWorld");
 
         this.unmarshallAndCheck(
@@ -588,7 +588,7 @@ public final class ColorTest implements PublicClassTesting<Color>,
     }
 
     @Test
-    public void testJsonNodeUnmarshallRgbColor() {
+    public void testUnmarshallRgbColor() {
         final RgbColor color = RgbColor.fromRgb0(0x123456);
         this.unmarshallAndCheck(
             color.marshall(JSON_NODE_MARSHALL_CONTEXT),
@@ -597,7 +597,7 @@ public final class ColorTest implements PublicClassTesting<Color>,
     }
 
     @Test
-    public void testJsonNodeUnmarshallHsl() {
+    public void testUnmarshallHsl() {
         final HslColor hsl = HslColor.with(HslColorComponent.hue(99),
             HslColorComponent.saturation(0.25f),
             HslColorComponent.lightness(0.75f));
@@ -608,7 +608,7 @@ public final class ColorTest implements PublicClassTesting<Color>,
     }
 
     @Test
-    public void testJsonNodeUnmarshallHsv() {
+    public void testUnmarshallHsv() {
         final HsvColor hsv = HsvColor.with(HsvColorComponent.hue(99),
             HsvColorComponent.saturation(0.25f),
             HsvColorComponent.value(0.75f));
