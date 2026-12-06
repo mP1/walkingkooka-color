@@ -272,13 +272,13 @@ public final class OpaqueRgbColorTest extends RgbColorTestCase<OpaqueRgbColor> {
     // json.............................................................................................................
 
     @Test
-    public void testJsonNodeUnmarshallString() {
+    public void testUnmarshallString() {
         this.unmarshallAndCheck(JsonNode.string("#123456"),
             Cast.to(RgbColor.fromRgb0(0x123456)));
     }
 
     @Test
-    public void testJsonNodeMarshall() {
+    public void testMarshall() {
         this.marshallAndCheck(
             (OpaqueRgbColor)
                 RgbColor.fromRgb0(0x123456),

@@ -1078,28 +1078,28 @@ abstract public class RgbColorTestCase<C extends RgbColor> extends ColorTestCase
     // json.............................................................................................................
 
     @Test
-    public final void testJsonNodeUnmarshallBooleanFails() {
+    public final void testUnmarshallBooleanFails() {
         this.unmarshallFails(
             JsonNode.booleanNode(true)
         );
     }
 
     @Test
-    public final void testJsonNodeUnmarshallNumberFails() {
+    public final void testUnmarshallNumberFails() {
         this.unmarshallFails(
             JsonNode.number(123)
         );
     }
 
     @Test
-    public final void testJsonNodeUnmarshallArrayFails() {
+    public final void testUnmarshallArrayFails() {
         this.unmarshallFails(
             JsonNode.array()
         );
     }
 
     @Test
-    public final void testJsonNodeUnmarshallObjectFails() {
+    public final void testUnmarshallObjectFails() {
         this.unmarshallFails(JsonNode.object());
     }
 
