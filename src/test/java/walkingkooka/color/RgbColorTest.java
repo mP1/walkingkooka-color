@@ -23,6 +23,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Optional;
 
@@ -534,15 +535,11 @@ public final class RgbColorTest extends ColorTestCase2<RgbColor> implements Pars
         );
     }
 
-
     @Override
-    public RgbColor unmarshall(final JsonNode jsonNode,
-                               final JsonNodeUnmarshallContext context) {
-        return RgbColor.unmarshallRgb(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<RgbColor, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Color::unmarshallRgb;
     }
+
     // factory...... ...................................................................................................
 
     @Override

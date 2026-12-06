@@ -27,8 +27,10 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
+import java.util.Objects;
 import java.util.function.Predicate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -38,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> extends ColorComponentTestCase<C>
     implements ParseStringTesting<C>,
     JsonNodeMarshallableTesting2<C, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<C>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<C, JsonNodeUnmarshallContext>, C, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<C, JsonNodeMarshallUnmarshallContext> {
 
     RgbColorComponentTestCase() {
@@ -398,6 +400,17 @@ abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> ext
     }
 
     @Override
+    public final JsonNodeUnmarshaller<C, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return (final JsonNode jsonNode,
+                final JsonNodeUnmarshallContext context) -> {
+            Objects.requireNonNull(context, "context");
+            return this.parseHex(
+                jsonNode.stringOrFail()
+            );
+        };
+    }
+
+    @Override
     public C createJsonNodeMarshallingValue() {
         return this.createColorComponent();
     }
@@ -410,14 +423,6 @@ abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> ext
     @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
-    }
-
-    @Override
-    public C unmarshall(final JsonNode jsonNode,
-                        final JsonNodeUnmarshallContext context) {
-        return this.parseHex(
-            jsonNode.stringOrFail()
-        );
     }
 
     // TypeNameTesting .................................................................................................

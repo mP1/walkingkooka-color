@@ -80,8 +80,10 @@ abstract public class ColorComponent implements HasText,
                                                             final Class<C> type) {
         JsonNodeContext.register(
             JsonNodeContext.computeTypeName(type),
-            (final JsonNode jsonNode, final JsonNodeUnmarshallContext context) -> { // unmarshaller
+            (final JsonNode jsonNode,
+             final JsonNodeUnmarshallContext context) -> { // unmarshaller
                 Objects.requireNonNull(jsonNode, "jsonNode");
+                Objects.requireNonNull(context, "context");
 
                 try {
                     return parser.apply(jsonNode.stringOrFail());

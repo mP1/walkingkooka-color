@@ -24,13 +24,13 @@ import walkingkooka.reflect.ConstantsTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Set;
@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class ColorTest implements PublicClassTesting<Color>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<Color, JsonNodeMarshallContext>, Color, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<Color>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<Color, JsonNodeUnmarshallContext>, Color, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<Color, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<Color>,
     TreePrintableTesting,
@@ -624,12 +624,8 @@ public final class ColorTest implements PublicClassTesting<Color>,
     }
 
     @Override
-    public Color unmarshall(final JsonNode from,
-                            final JsonNodeUnmarshallContext context) {
-        return Color.unmarshallColor(
-            from,
-            context
-        );
+    public JsonNodeUnmarshaller<Color, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Color::unmarshallColor;
     }
 
     @Override

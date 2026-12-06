@@ -20,8 +20,8 @@ package walkingkooka.color;
 import org.junit.jupiter.api.Test;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.test.ParseStringTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -264,12 +264,11 @@ public final class HslColorTest extends ColorTestCase2<HslColor> implements Pars
         return JavaVisibility.PUBLIC;
     }
 
-    // JsonNodeMapTesting...............................................................................................
+    // Json.............................................................................................................
 
     @Override
-    public HslColor unmarshall(final JsonNode from,
-                               final JsonNodeUnmarshallContext context) {
-        return HslColor.unmarshallHsl(from, context);
+    public JsonNodeUnmarshaller<HslColor, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Color::unmarshallHsl;
     }
 
     // ParseStringTesting .............................................................................................

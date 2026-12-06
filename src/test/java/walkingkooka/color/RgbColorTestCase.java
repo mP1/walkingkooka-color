@@ -23,6 +23,7 @@ import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -1104,9 +1105,11 @@ abstract public class RgbColorTestCase<C extends RgbColor> extends ColorTestCase
     }
 
     @Override
-    public final C unmarshall(final JsonNode from,
-                              final JsonNodeUnmarshallContext context) {
-        return Cast.to(RgbColor.unmarshallRgb(from, context));
+    public JsonNodeUnmarshaller<C, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return (final JsonNode jsonNode,
+                final JsonNodeUnmarshallContext context) -> Cast.to(
+            Color.unmarshallRgb(jsonNode, context)
+        );
     }
 
     // helpers..........................................................................................................
