@@ -22,8 +22,8 @@ import walkingkooka.InvalidCharacterException;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.CharSequences;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Optional;
 
@@ -140,11 +140,7 @@ public final class NamedColorTest extends ColorTestCase<NamedColor> implements P
     // Json.............................................................................................................
 
     @Override
-    public NamedColor unmarshall(final JsonNode from,
-                                 final JsonNodeUnmarshallContext context) {
-        return Color.unmarshallNamed(
-            from,
-            context
-        );
+    public JsonNodeUnmarshaller<NamedColor, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Color::unmarshallNamed;
     }
 }

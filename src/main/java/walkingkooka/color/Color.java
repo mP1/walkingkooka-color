@@ -41,11 +41,11 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallException;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.math.MathContext;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.BiFunction;
 import java.util.function.Function;
 
 /**
@@ -529,6 +529,8 @@ public abstract class Color implements HasColor,
      */
     static Color unmarshallColor(final JsonNode from,
                                  final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return unmarshall(
             from,
             Color::parse
@@ -540,6 +542,8 @@ public abstract class Color implements HasColor,
      */
     static IndexedColor unmarshallIndexed(final JsonNode from,
                                           final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         try {
             return indexed(
                 from.numberOrFail()
@@ -557,6 +561,8 @@ public abstract class Color implements HasColor,
      */
     static NamedColor unmarshallNamed(final JsonNode from,
                                       final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return unmarshall(
             from,
             Color::parseNamed
@@ -568,6 +574,8 @@ public abstract class Color implements HasColor,
      */
     static RgbColor unmarshallRgb(final JsonNode from,
                                   final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return unmarshall(from, Color::parseRgb);
     }
 
@@ -576,6 +584,8 @@ public abstract class Color implements HasColor,
      */
     static HslColor unmarshallHsl(final JsonNode from,
                                   final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return unmarshall(from, Color::parseHsl);
     }
 
@@ -584,6 +594,8 @@ public abstract class Color implements HasColor,
      */
     static HsvColor unmarshallHsv(final JsonNode from,
                                   final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return unmarshall(from, Color::parseHsv);
     }
 
@@ -655,7 +667,7 @@ public abstract class Color implements HasColor,
 
     @SafeVarargs
     private static <T extends Color> void register(
-        final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> unmarshaller,
+        final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller,
         final Class<T> type,
         final Class<? extends T>... types) {
         register(
@@ -669,7 +681,7 @@ public abstract class Color implements HasColor,
     @SafeVarargs
     private static <T extends Color> void register(
         final String typeName,
-        final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> unmarshaller,
+        final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller,
         final Class<T> type,
         final Class<? extends T>... types) {
         JsonNodeContext.register(

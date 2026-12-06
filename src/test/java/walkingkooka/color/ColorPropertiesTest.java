@@ -26,12 +26,12 @@ import walkingkooka.props.PropertiesLikeTesting2;
 import walkingkooka.props.PropertiesName;
 import walkingkooka.props.PropertiesPath;
 import walkingkooka.test.ParseStringTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -42,7 +42,7 @@ public final class ColorPropertiesTest implements PropertiesLikeTesting2<ColorPr
     HashCodeEqualsDefinedTesting2<ColorProperties>,
     HasContentTypeTesting,
     JsonNodeMarshallableTesting2<ColorProperties, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<ColorProperties>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ColorProperties, JsonNodeUnmarshallContext>, ColorProperties, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ColorProperties, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<ColorProperties>,
     ToStringTesting {
@@ -195,9 +195,8 @@ public final class ColorPropertiesTest implements PropertiesLikeTesting2<ColorPr
     }
 
     @Override
-    public ColorProperties unmarshall(final JsonNode jsonNode,
-                                      final JsonNodeUnmarshallContext context) {
-        return ColorProperties.unmarshall(jsonNode, context);
+    public JsonNodeUnmarshaller<ColorProperties, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ColorProperties::unmarshall;
     }
 
     @Override

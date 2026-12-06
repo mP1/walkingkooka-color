@@ -22,6 +22,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -112,11 +113,7 @@ public final class IndexedColorTest extends ColorTestCase<IndexedColor> implemen
     }
 
     @Override
-    public IndexedColor unmarshall(final JsonNode from,
-                                   final JsonNodeUnmarshallContext context) {
-        return Color.unmarshallIndexed(
-            from,
-            context
-        );
+    public JsonNodeUnmarshaller<IndexedColor, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Color::unmarshallIndexed;
     }
 }

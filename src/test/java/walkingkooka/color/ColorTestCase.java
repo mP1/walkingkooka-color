@@ -27,6 +27,8 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -36,7 +38,7 @@ public abstract class ColorTestCase<C extends Color> implements ClassTesting2<C>
     HasColorTesting,
     HasWebColorNameTesting,
     JsonNodeMarshallableTesting2<C, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<C>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<C, JsonNodeUnmarshallContext>, C, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<C, JsonNodeMarshallUnmarshallContext>,
     HasTextTesting,
     ToStringTesting,

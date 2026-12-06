@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.test.ParseStringTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -275,11 +275,10 @@ public abstract class HsvColorTestCase<H extends HsvColor> extends ColorTestCase
         return JavaVisibility.PACKAGE_PRIVATE;
     }
 
-    // JsonNodeMapTesting...............................................................................................
+    // Json.............................................................................................................
 
     @Override
-    public final HsvColor unmarshall(final JsonNode from,
-                                     final JsonNodeUnmarshallContext context) {
-        return HsvColor.unmarshallHsv(from, context);
+    public JsonNodeUnmarshaller<HsvColor, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Color::unmarshallHsv;
     }
 }
