@@ -24,8 +24,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
@@ -38,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> extends ColorComponentTestCase<C>
     implements ParseStringTesting<C>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<C, JsonNodeMarshallContext>, C, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<C, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<C>,
     JsonNodeMarshallerUnmarshallerTesting<C, JsonNodeMarshallUnmarshallContext> {
 
@@ -394,10 +393,8 @@ abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> ext
     // json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<C, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final C colorComponent, final JsonNodeMarshallContext context) -> context.marshall(
-            JsonNode.string(colorComponent.toString())
-        );
+    public C createJsonMarshallable() {
+        return this.createColorComponent();
     }
 
     @Override
