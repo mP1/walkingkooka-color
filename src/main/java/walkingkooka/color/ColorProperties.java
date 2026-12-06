@@ -27,6 +27,7 @@ import walkingkooka.text.TextContext;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Collection;
@@ -41,7 +42,8 @@ import java.util.Set;
  * case-insensitive.
  */
 public final class ColorProperties implements PropertiesLike<Color>,
-    HasContentType {
+    HasContentType,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public final static ColorProperties EMPTY = ColorProperties.with(Properties.EMPTY);
 
@@ -182,8 +184,8 @@ public final class ColorProperties implements PropertiesLike<Color>,
         );
     }
 
-    // @VisibleForTesting
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
         Objects.requireNonNull(context, "context");
 
         return context.marshall(this.properties);

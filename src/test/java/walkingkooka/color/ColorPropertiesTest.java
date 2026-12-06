@@ -29,8 +29,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
@@ -42,7 +41,7 @@ import static walkingkooka.color.Color.BLACK;
 public final class ColorPropertiesTest implements PropertiesLikeTesting2<ColorProperties, Color>,
     HashCodeEqualsDefinedTesting2<ColorProperties>,
     HasContentTypeTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<ColorProperties, JsonNodeMarshallContext>, ColorProperties, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<ColorProperties, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<ColorProperties>,
     JsonNodeMarshallerUnmarshallerTesting<ColorProperties, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<ColorProperties>,
@@ -191,8 +190,8 @@ public final class ColorPropertiesTest implements PropertiesLikeTesting2<ColorPr
     // json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<ColorProperties, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final ColorProperties colorProperties, final JsonNodeMarshallContext context) -> colorProperties.marshall(context);
+    public ColorProperties createJsonMarshallable() {
+        return this.createPropertiesLike();
     }
 
     @Override
