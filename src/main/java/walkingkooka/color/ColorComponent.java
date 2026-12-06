@@ -21,6 +21,7 @@ import walkingkooka.text.HasText;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallException;
 
@@ -30,7 +31,8 @@ import java.util.function.Function;
 /**
  * Base class for all color components, including RGB, HSL and HSV.
  */
-abstract public class ColorComponent implements HasText {
+abstract public class ColorComponent implements HasText,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     ColorComponent() {
         super();
@@ -39,6 +41,15 @@ abstract public class ColorComponent implements HasText {
     abstract public ColorComponent invert();
 
     // json.............................................................................................................
+
+    @Override
+    public final JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
+        return JsonNode.string(
+            this.toString() // hex number 00, 01, ff
+        );
+    }
 
     static {
         //noinspection unchecked
@@ -80,13 +91,8 @@ abstract public class ColorComponent implements HasText {
                     throw new JsonNodeUnmarshallException(cause.getMessage(), jsonNode, cause);
                 }
             },
-            (final C colorComponent, final JsonNodeMarshallContext context) -> {
-                Objects.requireNonNull(context, "context");
-
-                return JsonNode.string(
-                    colorComponent.toString() // hex number 00, 01, ff
-                );
-            }, // marshaller
+            (final C colorComponent,
+             final JsonNodeMarshallContext context) -> colorComponent.marshall(context), // marshaller
             type
         );
     }
