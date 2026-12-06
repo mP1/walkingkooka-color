@@ -38,6 +38,7 @@ import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallException;
 
@@ -53,6 +54,7 @@ import java.util.function.Function;
 public abstract class Color implements HasColor,
     HasWebColorName,
     HasText,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     UsesToStringBuilder,
     TreePrintable {
 
@@ -599,12 +601,17 @@ public abstract class Color implements HasColor,
         }
     }
 
-    final JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public final JsonNode marshall(final JsonNodeMarshallContext context) {
         Objects.requireNonNull(context, "context");
 
-        return JsonNode.string(
-            this.toString()
-        );
+        return this.isIndexed() ?
+            JsonNode.number(
+                ((IndexedColor) this).index()
+            ) :
+            JsonNode.string(
+                this.toString()
+            );
     }
 
     static {
@@ -616,12 +623,8 @@ public abstract class Color implements HasColor,
         );
 
         //noinspection unchecked
-        JsonNodeContext.register(
-            JsonNodeContext.computeTypeName(IndexedColor.class),
+        register(
             Color::unmarshallIndexed,
-            (IndexedColor indexedColor, JsonNodeMarshallContext context) -> JsonNode.number(
-                indexedColor.index()
-            ),
             IndexedColor.class
         );
 

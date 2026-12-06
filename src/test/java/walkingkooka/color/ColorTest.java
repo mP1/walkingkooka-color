@@ -568,12 +568,12 @@ public final class ColorTest implements PublicClassTesting<Color>,
     }
 
     @Test
-    public void testJsonNodeUnmarshallIndexedColor() {
+    public void testJsonNodeUnmarshallIndexedColorFails() {
         final IndexedColor indexedColor = Color.indexed(123);
 
-        this.unmarshallAndCheck(
-            indexedColor.marshall(JSON_NODE_MARSHALL_CONTEXT),
-            indexedColor
+        // ColorTest.unmarshallAndCheck uses Color.class which expects a JsonString not a JsonNumber
+        this.unmarshallFails(
+            indexedColor.marshall(JSON_NODE_MARSHALL_CONTEXT)
         );
     }
 
