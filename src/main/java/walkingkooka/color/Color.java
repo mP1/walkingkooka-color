@@ -461,11 +461,6 @@ public abstract class Color implements HasColor,
 
     public final static Optional<WebColorName> NO_WEB_COLOR_NAME = Optional.empty();
 
-    /**
-     * Returns the {@link WebColorName} for this color if one exists and it is a {@link RgbColor}.
-     */
-    abstract public Optional<WebColorName> webColorName();
-
     // css..............................................................................................................
 
     /**
