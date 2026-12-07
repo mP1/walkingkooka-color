@@ -190,7 +190,7 @@ public final class ColorPropertiesTest implements PropertiesLikeTesting2<ColorPr
     // json.............................................................................................................
 
     @Override
-    public ColorProperties createJsonMarshallable() {
+    public ColorProperties createJsonNodeMarshallable() {
         return this.createPropertiesLike();
     }
 

@@ -126,7 +126,7 @@ public abstract class ColorTestCase<C extends Color> implements ClassTesting2<C>
     // Json.............................................................................................................
 
     @Override
-    public C createJsonMarshallable() {
+    public C createJsonNodeMarshallable() {
         return this.createColor();
     }
 

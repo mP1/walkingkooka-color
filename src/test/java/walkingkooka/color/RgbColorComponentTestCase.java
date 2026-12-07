@@ -395,7 +395,7 @@ abstract public class RgbColorComponentTestCase<C extends RgbColorComponent> ext
     // json.............................................................................................................
 
     @Override
-    public C createJsonMarshallable() {
+    public C createJsonNodeMarshallable() {
         return this.createColorComponent();
     }
 
