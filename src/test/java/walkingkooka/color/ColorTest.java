@@ -619,7 +619,7 @@ public final class ColorTest implements PublicClassTesting<Color>,
     }
 
     @Override
-    public JsonNodeMarshaller<Color, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<Color, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final Color color, final JsonNodeMarshallContext context) -> color.marshall(context);
     }
 
