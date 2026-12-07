@@ -37,6 +37,8 @@ import java.util.Optional;
 abstract public class RgbColor extends Color implements ColorLike<Integer> {
 
     static RgbColor parseRgbOrHash(final String text) {
+        CharSequences.failIfNullOrEmpty(text, "text");
+
         final RgbColor color;
 
         if (text.startsWith("rgb")) {

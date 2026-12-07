@@ -168,7 +168,11 @@ public abstract class Color implements HasColor,
     public static HslColor hsl(final HueHslColorComponent hue,
                                final SaturationHslColorComponent saturation,
                                final LightnessHslColorComponent lightness) {
-        return HslColor.with(hue, saturation, lightness);
+        return HslColor.with(
+            hue,
+            saturation,
+            lightness
+        );
     }
 
     /**
@@ -177,7 +181,11 @@ public abstract class Color implements HasColor,
     public static HsvColor hsv(final HueHsvColorComponent hue,
                                final SaturationHsvColorComponent saturation,
                                final ValueHsvColorComponent value) {
-        return HsvColor.with(hue, saturation, value);
+        return HsvColor.with(
+            hue,
+            saturation,
+            value
+        );
     }
 
     /**
@@ -200,7 +208,11 @@ public abstract class Color implements HasColor,
     public static RgbColor rgb(final RedRgbColorComponent red,
                                final GreenRgbColorComponent green,
                                final BlueRgbColorComponent blue) {
-        return RgbColor.with(red, green, blue);
+        return RgbColor.with(
+            red,
+            green,
+            blue
+        );
     }
 
     /**
@@ -288,7 +300,6 @@ public abstract class Color implements HasColor,
      * <a href="https://en.wikipedia.org/wiki/Web_colors#CSS_colors"></a>
      */
     public static RgbColor parseRgb(final String text) {
-        CharSequences.failIfNullOrEmpty(text, "text");
         return RgbColor.parseRgbOrHash(text);
     }
 
@@ -312,8 +323,10 @@ public abstract class Color implements HasColor,
     // parseRgb hsl(359,100%,100%) / hsla(359,100%,100%)..............................................................
 
     public static HslColor parseHsl(final String text) {
-        return parseColorParserToken(text, HSL_FUNCTION_PARSER)
-            .toHsl();
+        return parseColorParserToken(
+            text,
+            HSL_FUNCTION_PARSER
+        ).toHsl();
     }
 
     private final static Parser<ParserContext> HSL_FUNCTION_PARSER = ColorParsers.hsl()
@@ -322,8 +335,10 @@ public abstract class Color implements HasColor,
     // parse hsv(359,100%,100%)..............................................................................................
 
     public static HsvColor parseHsv(final String text) {
-        return parseColorParserToken(text, HSV_FUNCTION_PARSER)
-            .toHsv();
+        return parseColorParserToken(
+            text,
+            HSV_FUNCTION_PARSER
+        ).toHsv();
     }
 
     private final static Parser<ParserContext> HSV_FUNCTION_PARSER = ColorParsers.hsv()
@@ -387,7 +402,10 @@ public abstract class Color implements HasColor,
      * </pre>
      */
     public static IndexedColor parseIndexed(final String text) {
-        CharSequences.failIfNullOrEmpty(text, INDEXED_COLOR_LABEL);
+        CharSequences.failIfNullOrEmpty(
+            text,
+            INDEXED_COLOR_LABEL
+        );
 
         try {
             return indexed(
