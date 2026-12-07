@@ -545,89 +545,97 @@ public abstract class Color implements HasColor,
     /**
      * Creates a {@link Color} from a {@link JsonNode}.
      */
-    static Color unmarshallColor(final JsonNode from,
+    static Color unmarshallColor(final JsonNode jsonNode,
                                  final JsonNodeUnmarshallContext context) {
         Objects.requireNonNull(context, "context");
 
         return unmarshall(
-            from,
-            Color::parse
+            jsonNode,
+            Color::parse,
+            context
         );
     }
 
     /**
-     * Creates a {@link IndexedColor} from a {@link walkingkooka.tree.json.JsonNumber}.
+     * Creates a {@link IndexedColor} jsonNode a {@link walkingkooka.tree.json.JsonNumber}.
      */
-    static IndexedColor unmarshallIndexed(final JsonNode from,
+    static IndexedColor unmarshallIndexed(final JsonNode jsonNode,
                                           final JsonNodeUnmarshallContext context) {
         Objects.requireNonNull(context, "context");
 
         try {
             return indexed(
-                from.numberOrFail()
+                jsonNode.numberOrFail()
                     .intValue()
             );
         } catch (final JsonNodeUnmarshallException cause) {
             throw cause;
         } catch (final RuntimeException cause) {
-            throw new JsonNodeUnmarshallException(cause.getMessage(), from, cause);
+            throw new JsonNodeUnmarshallException(cause.getMessage(), jsonNode, cause);
         }
     }
 
     /**
-     * Creates a {@link NamedColor} from a {@link JsonNode}.
+     * Creates a {@link NamedColor} jsonNode a {@link JsonNode}.
      */
-    static NamedColor unmarshallNamed(final JsonNode from,
+    static NamedColor unmarshallNamed(final JsonNode jsonNode,
                                       final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(context, "context");
-
         return unmarshall(
-            from,
-            Color::parseNamed
+            jsonNode,
+            Color::parseNamed,
+            context
         );
     }
 
     /**
-     * Creates a {@link RgbColor} from a {@link JsonNode}.
+     * Creates a {@link RgbColor} jsonNode a {@link JsonNode}.
      */
-    static RgbColor unmarshallRgb(final JsonNode from,
+    static RgbColor unmarshallRgb(final JsonNode jsonNode,
                                   final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(context, "context");
-
-        return unmarshall(from, Color::parseRgb);
+        return unmarshall(
+            jsonNode,
+            Color::parseRgb,
+            context
+        );
     }
 
     /**
-     * Creates a {@link HslColor} from a {@link JsonNode}.
+     * Creates a {@link HslColor} jsonNode a {@link JsonNode}.
      */
-    static HslColor unmarshallHsl(final JsonNode from,
+    static HslColor unmarshallHsl(final JsonNode jsonNode,
                                   final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(context, "context");
-
-        return unmarshall(from, Color::parseHsl);
+        return unmarshall(
+            jsonNode,
+            Color::parseHsl,
+            context
+        );
     }
 
     /**
-     * Creates a {@link HsvColor} from a {@link JsonNode}.
+     * Creates a {@link HsvColor} jsonNode a {@link JsonNode}.
      */
-    static HsvColor unmarshallHsv(final JsonNode from,
+    static HsvColor unmarshallHsv(final JsonNode jsonNode,
                                   final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(context, "context");
-
-        return unmarshall(from, Color::parseHsv);
+        return unmarshall(
+            jsonNode,
+            Color::parseHsv,
+            context
+        );
     }
 
     // @VisibleForTesting ColorTest
-    static <C extends Color> C unmarshall(final JsonNode from,
-                                          final Function<String, C> parse) {
-        Objects.requireNonNull(from, "from");
+    static <C extends Color> C unmarshall(final JsonNode jsonNode,
+                                          final Function<String, C> parse,
+                                          final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         try {
-            return parse.apply(from.stringOrFail());
+            return parse.apply(jsonNode.stringOrFail());
         } catch (final JsonNodeUnmarshallException cause) {
             throw cause;
         } catch (final RuntimeException cause) {
-            throw new JsonNodeUnmarshallException(cause.getMessage(), from, cause);
+            throw new JsonNodeUnmarshallException(cause.getMessage(), jsonNode, cause);
         }
     }
 
