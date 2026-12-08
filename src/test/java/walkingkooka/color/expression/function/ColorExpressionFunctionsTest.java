@@ -447,7 +447,6 @@ public final class ColorExpressionFunctionsTest implements PublicStaticHelperTes
     @Test
     public void testToGrayWithWebColorName() {
         final WebColorName webColorName = WebColorName.RED;
-        ;
 
         this.evaluateAndCheck(
             "toGray",
