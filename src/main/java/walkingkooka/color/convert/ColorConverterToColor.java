@@ -21,10 +21,13 @@ import walkingkooka.Cast;
 import walkingkooka.Either;
 import walkingkooka.color.Color;
 import walkingkooka.color.HasColor;
+import walkingkooka.color.HasWebColorName;
 import walkingkooka.color.IndexedColor;
 import walkingkooka.color.NamedColor;
 import walkingkooka.convert.Converter;
 import walkingkooka.convert.ShortCircuitingConverter;
+
+import java.util.Locale;
 
 /**
  * A {@link Converter} that converts a {@link Color}, {@link walkingkooka.color.WebColorName} but not a {@link String} such as
@@ -83,9 +86,11 @@ final class ColorConverterToColor<C extends ColorConverterContext> extends Color
                             null;
                     } else {
                         if (NamedColor.class == type) {
-                            result = value instanceof NamedColor ?
-                                color :
-                                null;
+                            result = toNamedColor(
+                                value,
+                                color,
+                                context
+                            );
                         } else {
                             // any Color subclass to Color.class gives color
                             if (type == Color.class) {
@@ -108,6 +113,23 @@ final class ColorConverterToColor<C extends ColorConverterContext> extends Color
                 result,
                 type
             );
+    }
+
+    private static NamedColor toNamedColor(final Object value,
+                                           final Color color,
+                                           final ColorConverterContext context) {
+        if (value instanceof NamedColor) {
+            return (NamedColor) value;
+        }
+
+        // Preserve an explicit name when several names share the same RGB, e.g. aqua and cyan.
+        final HasWebColorName source = value instanceof HasWebColorName ?
+            (HasWebColorName) value :
+            color;
+
+        return source.webColorName()
+            .map(name -> context.namedColor(name.value().toUpperCase(Locale.ROOT)))
+            .orElse(null);
     }
 
     // Object...........................................................................................................

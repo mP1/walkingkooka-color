@@ -100,6 +100,28 @@ public final class ColorConverterToColorTest extends ColorConverterColorTestCase
     }
 
     @Test
+    public void testConvertWebColorNameToNamedColor() {
+        final NamedColor namedColor = this.convertAndCheck(
+            WebColorName.RED,
+            NamedColor.class,
+            Color.named("RED")
+        );
+        this.checkEquals(
+            "RED",
+            namedColor.value()
+        );
+    }
+
+    @Test
+    public void testConvertWebColorNameToNamedColorPreservesAlias() {
+        this.convertAndCheck(
+            WebColorName.AQUA,
+            NamedColor.class,
+            Color.named("AQUA")
+        );
+    }
+
+    @Test
     public void testConvertIndexedColorToColor() {
         final IndexedColor indexedColor = Color.indexed(123);
         this.convertAndCheck(
@@ -148,9 +170,18 @@ public final class ColorConverterToColorTest extends ColorConverterColorTestCase
     }
 
     @Test
-    public void testConvertRgbColorToINamedColorFails() {
-        this.convertFails(
+    public void testConvertRgbColorWithWebColorNameToNamedColor() {
+        this.convertAndCheck(
             Color.BLACK,
+            NamedColor.class,
+            Color.named("BLACK")
+        );
+    }
+
+    @Test
+    public void testConvertRgbColorWithoutWebColorNameToNamedColorFails() {
+        this.convertFails(
+            Color.parseRgb("#123456"),
             NamedColor.class
         );
     }
@@ -224,6 +255,11 @@ public final class ColorConverterToColorTest extends ColorConverterColorTestCase
     @Override
     public FakeColorConverterContext createContext() {
         return new FakeColorConverterContext() {
+            @Override
+            public NamedColor namedColor(final String name) {
+                return Color.named(name);
+            }
+
             @Override
             public boolean canConvert(final Object value,
                                       final Class<?> type) {
